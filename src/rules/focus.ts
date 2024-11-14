@@ -27,7 +27,9 @@ export interface Walk {
  */
 export function findCycle(sequence: readonly number[], total: number): number[] | null {
   const last = sequence.at(-1);
-  if (last === undefined || last === -1) return null;
+  // One entry is never a cycle. It needs its own check, because lastIndexOf with a
+  // negative start counts from the end and would find the entry itself.
+  if (last === undefined || last === -1 || sequence.length < 2) return null;
   const previous = sequence.lastIndexOf(last, sequence.length - 2);
   if (previous === -1) return null;
   const lap = sequence.slice(previous + 1);

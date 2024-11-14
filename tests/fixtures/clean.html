@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Clean</title>
+<style>
+body { font: 16px sans-serif; color: #222; background: #fff; margin: 16px; }
+button, input, a.nav { min-height: 32px; } a.nav { display: inline-block; padding: 8px; }
+:focus-visible { outline: 3px solid #0b57d0; }
+.old { color: #aaa; } .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); color: #eee; }
+.scroller { overflow-x: auto; } .wide { width: 2000px; }
+</style></head>
+<body>
+<header><nav aria-label="Main"><a class="nav" href="#a">Home</a> <a class="nav" href="#b">Orders</a></nav></header>
+<main>
+<h1>Orders</h1>
+<p>Text with an <a href="#c">inline link</a> in it.</p>
+<button disabled class="old">Unavailable</button>
+<span class="hidden">Only for screen readers</span>
+<form><label for="q">Search</label> <input id="q">
+<fieldset><legend>Size</legend><label><input type="radio" name="s" value="1" checked> Small</label><br><br><label><input type="radio" name="s" value="2"> Large</label></fieldset>
+<button aria-expanded="false" aria-controls="lazy-panel">More</button></form>
+<div role="tablist" aria-label="Views"><button role="tab" aria-selected="true" id="t1" aria-controls="p1">List</button><button role="tab" aria-selected="false" tabindex="-1">Grid</button></div>
+<div role="tabpanel" id="p1" aria-labelledby="t1">Items</div>
+<div class="scroller" tabindex="0" role="region" aria-label="Wide table"><div class="wide">Scrolls inside its container</div></div>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+</main>
+</body></html>

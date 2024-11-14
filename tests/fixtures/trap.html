@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Trap</title><style>body { margin: 40px; } button { margin: 20px; min-height: 32px; }</style></head>
+<body>
+<button id="before">Before</button>
+<div id="widget"><button id="one">One</button><button id="two">Two</button></div>
+<button id="after">After</button>
+<script>
+const mode = new URLSearchParams(location.search).get("mode");
+const one = document.getElementById("one"), two = document.getElementById("two");
+let armed = true;
+document.getElementById("widget").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mode === "escape") armed = false;
+  if (e.key !== "Tab" || !armed) return;
+  if (mode === "forward" && e.shiftKey) return;
+  e.preventDefault();
+  (document.activeElement === one ? two : one).focus();
+});
+</script>
+</body></html>

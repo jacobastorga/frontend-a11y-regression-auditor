@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { chromium } from "playwright";
 import { compareBaseline, createBaseline, parseBaseline, type Baseline } from "./baseline.js";
 import { ConfigError, parseConfig } from "./config.js";
 import { toHtml } from "./report/html.js";
+import { launch } from "./launch.js";
 import { auditPage } from "./runner.js";
 import type { PageResult } from "./types.js";
 
@@ -52,7 +52,7 @@ export async function main(argv: string[], print: (line: string) => void = conso
   let baseline: Baseline | null = null;
   if (values.baseline && !values["update-baseline"]) baseline = parseBaseline(await readJson(values.baseline));
 
-  const browser = await chromium.launch();
+  const browser = await launch();
   const results: PageResult[] = [];
   const failures: string[] = [];
   try {
@@ -80,7 +80,7 @@ export async function main(argv: string[], print: (line: string) => void = conso
     print(`${v.severity}  ${v.page}  ${v.rule}  ${v.selector}  [${v.viewports.join(", ")}]\n    ${v.message}`);
   }
   print(
-    `${comparison.added.length} ${baseline ? "new " : ""}problems` +
+    `${comparison.added.length} ${baseline ? "new " : ""}${comparison.added.length === 1 ? "problem" : "problems"}` +
       (baseline ? `, ${comparison.known.length} known, ${comparison.fixed.length} fixed` : "") +
       `. Report: ${path.join(values.out, "report.html")}`,
   );

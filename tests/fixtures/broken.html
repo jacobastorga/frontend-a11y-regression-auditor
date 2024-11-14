@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Broken</title>
+<style>
+body { font: 16px sans-serif; color: #222; background: #fff; margin: 16px; }
+button { min-height: 32px; } button:focus-visible { outline: 3px solid #0b57d0; }
+#pale { color: #999; } #tailwind { color: oklch(0.75 0.1 250); }
+.panel { background: rgb(0 0 0 / 0.5); padding: 8px; } #on-panel { color: #444; }
+#big { font-size: 24px; color: #949494; }
+#faded { opacity: 0.4; }
+#photo { background-image: linear-gradient(red, blue); color: #fff; }
+#no-ring:focus-visible { outline: none; }
+#banner { width: 600px; background: #eee; }
+#slider, #lonely { min-height: 32px; } #slider:focus-visible, #lonely:focus-visible { outline: 3px solid #0b57d0; }
+.tiny { width: 14px; height: 14px; min-height: 0; padding: 0; }
+</style></head>
+<body>
+<main>
+<h1>Broken page</h1>
+<p id="pale">Pale text</p>
+<p id="tailwind">Palette colour</p>
+<div class="panel"><p id="on-panel">On a translucent panel</p></div>
+<p id="big">Large grey text</p>
+<p id="faded">Faded by opacity</p>
+<p id="photo">Over a gradient</p>
+<button id="no-ring">No ring</button>
+<button id="nameless"><svg width="16" height="16" aria-hidden="true"></svg></button>
+<button id="first" tabindex="3">Out of order</button>
+<div id="bad-role" role="buton">Typo</div>
+<div id="abstract" role="widget">Abstract</div>
+<div id="bad-attr" role="group" aria-labeledby="x">Misspelt</div>
+<button id="bad-value" aria-expanded="yes">Value</button>
+<button id="dangling" aria-describedby="nowhere">Reference</button>
+<div id="slider" role="slider" tabindex="0" aria-label="Volume">Slider</div>
+<div id="lonely" role="tab" tabindex="0">Tab without a list</div>
+<div aria-hidden="true"><button id="ghost">Hidden but focusable</button></div>
+<img id="no-alt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="20" height="20">
+<div id="banner">Fixed width</div>
+<p><button id="tiny-1" class="tiny" aria-label="One"></button><button id="tiny-2" class="tiny" aria-label="Two"></button></p>
+</main>
+</body></html>
