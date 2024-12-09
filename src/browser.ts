@@ -1,7 +1,7 @@
 /**
  * Helpers installed on `window` in the audited page.
  *
- * Playwright serialises the function, so it must not use anything from outside its
+ * Playwright serializes the function, so it must not use anything from outside its
  * own body.
  */
 

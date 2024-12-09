@@ -11,7 +11,7 @@ import type { Finding, PageResult } from "../src/types.js";
 
 const color = (value: string) => parseColor(value)!;
 
-describe("colour", () => {
+describe("color", () => {
   it("matches the known WCAG ratios", () => {
     expect(contrast(color("rgb(0, 0, 0)"), color("rgb(255, 255, 255)"))).toBeCloseTo(21);
     expect(contrast(color("rgb(119, 119, 119)"), color("rgb(255, 255, 255)"))).toBeCloseTo(4.478, 2);
@@ -42,7 +42,7 @@ describe("colour", () => {
     expect(over(color("transparent"), color("transparent")).a).toBe(0);
   });
 
-  it("suggests the nearest colour that passes", () => {
+  it("suggests the nearest color that passes", () => {
     const white = color("rgb(255, 255, 255)");
     const hex = suggest(color("rgb(153, 153, 153)"), white, 4.5)!;
     const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

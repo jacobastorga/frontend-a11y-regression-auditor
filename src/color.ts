@@ -1,4 +1,4 @@
-/** Colour parsing and WCAG contrast for the values getComputedStyle returns. */
+/** Color parsing and WCAG contrast for the values getComputedStyle returns. */
 
 /** sRGB, each channel from 0 to 1, gamma encoded. */
 export interface Color {
@@ -78,7 +78,7 @@ export const toHex = (c: Color) =>
 
 /**
  * The smallest shift of `color` towards black or white that reaches `ratio` on
- * `background`. Mixing keeps the hue recognisable. Null when neither end gets there.
+ * `background`. Mixing keeps the hue recognizable. Null when neither end gets there.
  */
 export function suggest(color: Color, background: Color, ratio: number): string | null {
   let best: { amount: number; hex: string } | null = null;
@@ -92,7 +92,7 @@ export function suggest(color: Color, background: Color, ratio: number): string 
     for (let step = 1; step <= 100; step++) {
       const amount = step / 100;
       const hex = toHex(at(amount));
-      // Test the rounded colour, since that is what will be pasted into the CSS.
+      // Test the rounded color, since that is what will be pasted into the CSS.
       const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
       if (contrast({ r: channels[0]!, g: channels[1]!, b: channels[2]!, a: 1 }, background) >= ratio) {
         if (!best || amount < best.amount) best = { amount, hex };

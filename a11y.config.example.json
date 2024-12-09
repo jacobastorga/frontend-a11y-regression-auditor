@@ -1,0 +1,12 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "pages": [
+    { "name": "home", "url": "/" },
+    { "name": "delete dialog", "url": "/orders/17", "actions": [{ "click": "#delete" }, { "waitFor": "[role=dialog]" }] }
+  ],
+  "viewports": [
+    { "name": "mobile", "width": 375, "height": 812 },
+    { "name": "desktop", "width": 1280, "height": 800 }
+  ],
+  "ignore": [{ "rule": "*", "selector": "#support-chat", "reason": "Third-party widget" }]
+}

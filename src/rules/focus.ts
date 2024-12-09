@@ -42,7 +42,7 @@ export function findCycle(sequence: readonly number[], total: number): number[] 
 }
 
 export async function walkFocus(page: Page, maxTabs: number): Promise<Walk> {
-  // Keep the element list in the page, so a node is recognised by identity.
+  // Keep the element list in the page, so a node is recognized by identity.
   const targets = await page.evaluate(() => {
     const { tabbable, selector } = window.__audit;
     const elements = tabbable();

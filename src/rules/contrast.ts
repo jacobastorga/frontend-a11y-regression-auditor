@@ -9,7 +9,7 @@ export interface TextSample {
   /** Backgrounds from the element outwards, up to the first opaque one. */
   backgrounds: { color: string; opacity: number }[];
   opacity: number;
-  /** An image or gradient sits between the text and the first opaque colour. */
+  /** An image or gradient sits between the text and the first opaque color. */
   overImage: boolean;
   fontSize: number;
   fontWeight: number;
@@ -79,7 +79,7 @@ export function checkContrast(samples: TextSample[], level: "AA" | "AAA"): { fin
     const text = parseColor(sample.color);
     const layers = sample.backgrounds.map((b) => parseColor(b.color));
     if (!text || layers.some((l) => l === null)) {
-      unresolved.push(`${sample.selector}: colour format not supported`);
+      unresolved.push(`${sample.selector}: color format not supported`);
       continue;
     }
     // Paint from the outermost layer in. The canvas behind the page is white.
