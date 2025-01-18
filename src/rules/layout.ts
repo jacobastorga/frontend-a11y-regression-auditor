@@ -76,6 +76,16 @@ export async function collectLayout(page: Page): Promise<LayoutData> {
       const round = (v: number) => Math.round(v * 10) / 10;
       return { x: round(r.x + scrollX), y: round(r.y + scrollY), width: round(r.width), height: round(r.height) };
     };
+    /** Clicking a label activates its control, so for these the label is part of the target. */
+    const targetRect = (e: HTMLElement) => {
+      const own = toRect(e);
+      if (!(e instanceof HTMLInputElement) || !["checkbox", "radio"].includes(e.type)) return own;
+      return [...(e.labels ?? [])].filter(visible).map(toRect).reduce((a, b) => {
+        const x = Math.min(a.x, b.x);
+        const y = Math.min(a.y, b.y);
+        return { x, y, width: Math.max(a.x + a.width, b.x + b.width) - x, height: Math.max(a.y + a.height, b.y + b.height) - y };
+      }, own);
+    };
     const clipped = (e: Element): boolean => {
       for (let p = parent(e); p && p !== document.body && p !== document.documentElement; p = parent(p)) {
         if (getComputedStyle(p).overflowX !== "visible") return true;
@@ -105,7 +115,7 @@ export async function collectLayout(page: Page): Promise<LayoutData> {
         // The size rule exempts links in running text.
         const style = getComputedStyle(e);
         const siblingText = [...(e.parentElement?.childNodes ?? [])].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
-        return { selector: selector(e), rect: toRect(e), inline: style.display === "inline" && siblingText };
+        return { selector: selector(e), rect: targetRect(e), inline: style.display === "inline" && siblingText };
       }),
       blocks,
     };
@@ -163,7 +173,8 @@ export function checkLayout(data: LayoutData, maxShift: number): Finding[] {
     });
   }
   data.controls.forEach((control, i) => {
-    const others = data.controls.filter((_, j) => j !== i).map((c) => c.rect);
+    // A focusable scroll area around the control is not a competing target.
+    const others = data.controls.filter((o, j) => j !== i && !contains(o.rect, control.rect)).map((c) => c.rect);
     const { width, height } = control.rect;
     if (!control.inline && (width < TARGET || height < TARGET) && crowded(control.rect, others)) {
       findings.push({

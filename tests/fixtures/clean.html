@@ -17,10 +17,11 @@ button, input, a.nav { min-height: 32px; } a.nav { display: inline-block; paddin
 <span class="hidden">Only for screen readers</span>
 <form><label for="q">Search</label> <input id="q">
 <fieldset><legend>Size</legend><label><input type="radio" name="s" value="1" checked> Small</label><br><br><label><input type="radio" name="s" value="2"> Large</label></fieldset>
+<div><button>Add</button><label style="display: inline-block; line-height: 28px"><input type="checkbox"> Gift wrap</label></div>
 <button aria-expanded="false" aria-controls="lazy-panel">More</button></form>
 <div role="tablist" aria-label="Views"><button role="tab" aria-selected="true" id="t1" aria-controls="p1">List</button><button role="tab" aria-selected="false" tabindex="-1">Grid</button></div>
 <div role="tabpanel" id="p1" aria-labelledby="t1">Items</div>
-<div class="scroller" tabindex="0" role="region" aria-label="Wide table"><div class="wide">Scrolls inside its container</div></div>
+<div class="scroller" tabindex="0" role="region" aria-label="Wide table"><div class="wide">Scrolls inside its container <button style="min-height: 20px; height: 20px">Sort</button></div></div>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
 </main>
 </body></html>
